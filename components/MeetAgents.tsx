@@ -1,10 +1,10 @@
 import Image from "next/image";
 
 const AGENTS = [
-  ["Chiamaka Eze", "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"],
-  ["Tega Oghenekaro", "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80"],
-  ["Adaeze Nwosu", "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=900&q=80"],
-  ["Ibrahim Musa", "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=900&q=80"],
+  ["Chiamaka Eze", "https://images.pexels.com/photos/29852895/pexels-photo-29852895.jpeg?auto=compress&cs=tinysrgb&w=900"],
+  ["Tega Oghenekaro", "https://images.pexels.com/photos/7821936/pexels-photo-7821936.jpeg?auto=compress&cs=tinysrgb&w=900"],
+  ["Adaeze Nwosu", "https://images.pexels.com/photos/2381069/pexels-photo-2381069.jpeg?auto=compress&cs=tinysrgb&w=900"],
+  ["Ibrahim Musa", "https://images.pexels.com/photos/13801614/pexels-photo-13801614.jpeg?auto=compress&cs=tinysrgb&w=900"],
 ] as const;
 
 export default function MeetAgents() {
