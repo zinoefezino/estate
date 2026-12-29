@@ -17,7 +17,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <div className="pt-36 sm:pt-28">
+        <div className="pt-60 sm:pt-28">
           <FeaturedListings />
         </div>
         <WhyChooseUs />

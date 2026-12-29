@@ -20,7 +20,7 @@ export default function HeroSearchBar() {
   }
   const input = "w-full rounded-xl border border-navy/10 bg-white px-4 py-3 text-base text-navy outline-none focus:border-copper";
   return (
-    <form onSubmit={onSubmit} className="absolute inset-x-0 bottom-0 z-20 translate-y-1/2 px-6 lg:px-10">
+    <form onSubmit={onSubmit} className="absolute inset-x-0 bottom-0 z-20 translate-y-[64%] px-6 sm:translate-y-1/2 lg:px-10">
       <div className="mx-auto max-w-5xl rounded-3xl border border-navy/10 bg-white p-4 sm:p-5">
         <div className="mb-4 grid grid-cols-2 gap-2 rounded-full bg-navy/5 p-1 sm:w-64">
           {[["sale","Buy"],["rent","Rent"]].map(([v,l]) => (
