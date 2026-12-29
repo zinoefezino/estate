@@ -4,7 +4,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { BedIcon, Bathtub01Icon, RulerDimensionLineIcon, Location01Icon, ArrowLeft01Icon, ShieldCheckIcon } from "@hugeicons/core-free-icons";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import InquiryForm from "@/components/InquiryForm";
 import PropertyCard from "@/components/PropertyCard";
 import PropertyGallery from "@/components/PropertyGallery";
@@ -56,6 +55,6 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{similar.map(p=><PropertyCard key={p.id} property={p}/>)}</div>
       </section>
     </div></main>
-    <Footer /><WhatsAppButton />
+    <Footer />
   </>);
 }

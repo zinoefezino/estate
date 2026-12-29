@@ -108,10 +108,7 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
         }`}
       >
         <div className="flex items-center justify-between px-6 h-20 border-b border-black/5">
-          <span className="flex items-center gap-2 text-xl font-bold tracking-tight text-navy">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-copper text-navy text-sm font-extrabold">
-              H
-            </span>
+          <span className="text-xl font-bold tracking-tight text-navy">
             Haven Realty
           </span>
           <button

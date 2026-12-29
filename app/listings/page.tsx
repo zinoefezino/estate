@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import PropertyCard, { type PropertyCardData } from "@/components/PropertyCard";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
@@ -67,6 +66,6 @@ export default async function ListingsPage({ searchParams }: { searchParams: Sea
           </div></div>
       )}
     </div></main>
-    <Footer /><WhatsAppButton />
+    <Footer />
   </>);
 }
