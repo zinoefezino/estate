@@ -11,12 +11,12 @@ import {
 } from "@hugeicons/core-free-icons";
 
 const NAV_LINKS = [
-  { label: "Buy", href: "/listings?listing=sale" },
-  { label: "Rent", href: "/listings?listing=rent" },
+  { label: "Buy", href: "/buy" },
+  { label: "Rent", href: "/rent" },
   { label: "Listings", href: "/listings" },
-  { label: "Agents", href: "/#agents" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Agents", href: "/agents" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const PHONE_DISPLAY = "WhatsApp us";

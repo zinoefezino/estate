@@ -11,10 +11,10 @@ export default function Footer() {
             <p className="mt-4 max-w-xs leading-relaxed text-white/70">Homes to buy and rent in Warri, Effurun and Asaba. See the price, book an inspection, ask for the documents.</p>
           </div>
           <div><h2 className="font-bold text-white">Explore</h2><ul className="mt-4 space-y-3 text-white/70">
-            <li><Link href="/listings?listing=sale">Buy a home</Link></li><li><Link href="/listings?listing=rent">Rent a home</Link></li><li><Link href="/listings">All listings</Link></li><li><Link href="/#agents">Meet the agents</Link></li></ul></div>
+            <li><Link href="/buy">Buy a home</Link></li><li><Link href="/rent">Rent a home</Link></li><li><Link href="/listings">All listings</Link></li><li><Link href="/agents">Meet the agents</Link></li><li><Link href="/about">About Haven Realty</Link></li><li><Link href="/contact">Contact</Link></li></ul></div>
           <div><h2 className="font-bold text-white">Areas</h2><ul className="mt-4 space-y-3 text-white/70">
             <li><Link href="/listings?location=GRA">GRA, Warri</Link></li><li><Link href="/listings?location=Effurun">Effurun</Link></li><li><Link href="/listings?location=Asaba">Asaba</Link></li></ul></div>
-          <div id="contact"><h2 className="font-bold text-white">Book an inspection</h2>
+          <div><h2 className="font-bold text-white">Book an inspection</h2>
             <p className="mt-4 text-white/70">Message us the home you like and a day that works for you.</p>
             <p className="mt-4"><a href={whatsappLink("Hello Haven Realty, I want to book an inspection.")} target="_blank" rel="noreferrer" className="font-semibold text-copper">WhatsApp {WHATSAPP_DISPLAY}</a></p>
             <p className="mt-5 text-sm text-white/50"><Link href="/agent/login">Agent login</Link></p></div>
