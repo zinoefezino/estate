@@ -9,9 +9,9 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Haven Realty | Find Your Next Home",
+  title: "Haven Realty | Homes in Warri, Effurun and Asaba",
   description:
-    "Browse curated homes, connect with trusted agents, and find the perfect property with Haven Realty.",
+    "Buy and rent duplexes, flats, bungalows and land in Warri, Effurun and Asaba. Prices in naira, book an inspection on WhatsApp.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

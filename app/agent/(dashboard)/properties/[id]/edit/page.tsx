@@ -29,7 +29,7 @@ export default async function EditPropertyPage({
         <h1 className="mt-3 text-3xl font-extrabold text-green">Edit property</h1>
         <p className="mt-1 text-ink/60">{property.title}</p>
       </div>
-      <div className="rounded-2xl bg-white p-6 shadow-sm shadow-black/5 sm:p-8">
+      <div className="rounded-2xl bg-white p-6 sm:p-8">
         <PropertyForm
           property={{
             id: property.id,

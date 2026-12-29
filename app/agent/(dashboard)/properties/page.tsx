@@ -31,7 +31,7 @@ export default async function AgentPropertiesPage() {
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-2xl bg-white shadow-sm shadow-black/5">
+      <div className="overflow-hidden rounded-2xl bg-white">
         <div className="divide-y divide-ink/10">
           {properties.map((property) => (
             <div

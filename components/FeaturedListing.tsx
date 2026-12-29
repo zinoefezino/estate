@@ -1,59 +1,24 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import PropertyCard, { type PropertyCardData } from "@/components/PropertyCard";
 import { prisma } from "@/lib/prisma";
-
+import { SAMPLE_PROPERTIES } from "@/lib/sample-listings";
 export default async function FeaturedListings() {
-  let properties: PropertyCardData[] = await prisma.property.findMany({
-    where: { featured: true, status: "available" },
-    include: { images: true },
-    orderBy: { createdAt: "desc" },
-    take: 6,
-  });
-
-  if (properties.length === 0) {
-    properties = await prisma.property.findMany({
-      where: { status: "available" },
-      include: { images: true },
-      orderBy: { createdAt: "desc" },
-      take: 6,
-    });
-  }
-
+  let properties: PropertyCardData[] = [];
+  try {
+    properties = await prisma.property.findMany({ where: { featured: true, status: "available" }, include: { images: true }, orderBy: { createdAt: "desc" }, take: 6 });
+    if (!properties.length) properties = await prisma.property.findMany({ where: { status: "available" }, include: { images: true }, orderBy: { createdAt: "desc" }, take: 6 });
+  } catch { properties = []; }
+  if (!properties.length) properties = SAMPLE_PROPERTIES;
   return (
-    <section className="bg-cream px-6 py-24 lg:px-10">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-sm font-semibold uppercase tracking-wide text-sand">
-              Featured Listings
-            </span>
-            <h2 className="mt-2 max-w-lg text-3xl font-extrabold text-green sm:text-4xl">
-              Homes our agents are proud to show
-            </h2>
-          </div>
-          <Link
-            href="/listings"
-            className="flex items-center gap-1.5 text-[15px] font-semibold text-green hover:text-green-light"
-          >
-            View all listings
-            <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
-          </Link>
-        </div>
-
-        {properties.length > 0 ? (
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {properties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-12 rounded-2xl bg-white p-10 text-center text-ink/60 shadow-sm">
-            Featured listings will appear here once agents publish properties.
-          </div>
-        )}
+    <section className="bg-cream px-6 py-24 lg:px-10"><div className="mx-auto max-w-7xl">
+      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div><h2 className="max-w-xl text-4xl font-extrabold text-navy sm:text-5xl">Homes ready for inspection</h2>
+        <p className="mt-4 max-w-lg text-lg text-ink/65">Prices in naira. Rent shown per year. Tap a home to see photos, then book your inspection.</p></div>
+        <Link href="/listings" className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 font-bold text-white">View all listings <HugeiconsIcon icon={ArrowRight01Icon} size={18}/></Link>
       </div>
-    </section>
+      <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{properties.map(p=><PropertyCard key={p.id} property={p}/>)}</div>
+    </div></section>
   );
 }

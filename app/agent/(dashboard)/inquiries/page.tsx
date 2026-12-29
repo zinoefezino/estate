@@ -27,7 +27,7 @@ export default async function AgentInquiriesPage() {
         {inquiries.map((inq) => (
           <article
             key={inq.id}
-            className={`rounded-2xl bg-white p-6 shadow-sm shadow-black/5 ${
+            className={`rounded-2xl bg-white p-6 ${
               !inq.read ? "ring-1 ring-sand" : ""
             }`}
           >
@@ -87,7 +87,7 @@ export default async function AgentInquiriesPage() {
         ))}
 
         {inquiries.length === 0 && (
-          <div className="rounded-2xl bg-white p-10 text-center text-ink/50 shadow-sm">
+          <div className="rounded-2xl bg-white p-10 text-center text-ink/50">
             No inquiries yet. They will appear here when buyers submit the form on a listing.
           </div>
         )}

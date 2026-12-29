@@ -18,8 +18,8 @@ const NAV_LINKS = [
   { label: "Contact", href: "/#contact" },
 ];
 
-const PHONE_DISPLAY = "+234 000 000 0000";
-const PHONE_HREF = "tel:+2340000000000";
+const PHONE_DISPLAY = "WhatsApp us";
+const PHONE_HREF = "https://wa.me/2349040355802?text=" + encodeURIComponent("Hello Haven Realty, I want to book an inspection.");
 
 export default function Header({ solid: solidProp = false }: { solid?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
@@ -46,7 +46,7 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
           solid
-            ? "bg-cream/95 backdrop-blur-md shadow-[0_1px_0_0_rgba(27,58,47,0.08)]"
+            ? "bg-cream/95 backdrop-blur-md border-b border-ink/10"
             : "bg-transparent"
         }`}
       >
@@ -77,7 +77,7 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
           <div className="hidden items-center gap-6 lg:flex">
             <a
               href={PHONE_HREF}
-              className="inline-flex items-center gap-2 rounded-full bg-green px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-green-light"
+              className="inline-flex items-center gap-2 rounded-full bg-copper px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-navy"
             >
               <HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={2} />
               {PHONE_DISPLAY}
@@ -140,7 +140,7 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
           <div className="px-6 py-6 border-t border-black/5">
             <a
               href={PHONE_HREF}
-              className="flex items-center justify-center gap-2 rounded-full bg-green px-5 py-3.5 font-semibold text-white"
+              className="flex items-center justify-center gap-2 rounded-full bg-copper px-5 py-3.5 font-semibold text-white"
             >
               <HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={2} />
               {PHONE_DISPLAY}

@@ -57,7 +57,7 @@ export default async function AgentDashboardPage() {
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="rounded-2xl bg-white p-4 shadow-sm shadow-black/5 lg:p-5">
+          <div key={stat.label} className="rounded-2xl bg-white p-4 lg:p-5">
             <div className="text-2xl font-extrabold text-green lg:text-3xl">{stat.value}</div>
             <div className="mt-0.5 text-sm text-ink/60">{stat.label}</div>
           </div>
@@ -65,7 +65,7 @@ export default async function AgentDashboardPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        <section className="rounded-2xl bg-white p-5 shadow-sm shadow-black/5 sm:p-6">
+        <section className="rounded-2xl bg-white p-5 sm:p-6">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-bold text-ink">Recent properties</h2>
             <Link href="/agent/properties" className="text-sm font-medium text-green">
@@ -94,7 +94,7 @@ export default async function AgentDashboardPage() {
           </ul>
         </section>
 
-        <section className="rounded-2xl bg-white p-5 shadow-sm shadow-black/5 sm:p-6">
+        <section className="rounded-2xl bg-white p-5 sm:p-6">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-bold text-ink">Recent inquiries</h2>
             <Link href="/agent/inquiries" className="text-sm font-medium text-green">

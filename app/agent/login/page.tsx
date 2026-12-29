@@ -10,9 +10,9 @@ export default async function AgentLoginPage({
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-cream px-6 py-16">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm shadow-black/5">
+      <div className="w-full max-w-md rounded-2xl bg-white p-8">
         <div className="mb-8 text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-sand">
+          <p className="text-sm font-semibold text-copper">
             Agent portal
           </p>
           <h1 className="mt-2 text-3xl font-extrabold text-green">Welcome back</h1>
