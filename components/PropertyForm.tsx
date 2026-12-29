@@ -123,11 +123,12 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
           name="propertyType"
           defaultValue={property?.propertyType || "house"}
           options={[
-            { value: "house", label: "House" },
+            { value: "duplex", label: "Duplex" },
+            { value: "bungalow", label: "Bungalow" },
+            { value: "flat", label: "Flat" },
             { value: "apartment", label: "Apartment" },
-            { value: "condo", label: "Condo" },
-            { value: "townhouse", label: "Townhouse" },
             { value: "land", label: "Land" },
+            { value: "shop", label: "Shop" },
           ]}
         />
         <Select

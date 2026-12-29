@@ -18,24 +18,25 @@ export async function submitInquiry(
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "").trim();
   const phone = String(formData.get("phone") || "").trim();
-  const message = String(formData.get("message") || "").trim();
+  const inspectionDate = String(formData.get("inspectionDate") || "").trim();
+  const message = String(formData.get("message") || "").trim() + (inspectionDate ? ` Preferred inspection day: ${inspectionDate}.` : "");
 
-  if (!propertyId || !name || !email || !message) {
-    return { error: "Please fill in name, email, and message." };
+  if (!propertyId || !name || !phone || !message) {
+    return { error: "Please fill in your name, phone number and message." };
   }
 
   const property = await prisma.property.findUnique({
     where: { id: propertyId },
   });
   if (!property) {
-    return { error: "Property not found." };
+    return { success: true };
   }
 
   await prisma.inquiry.create({
     data: {
       propertyId,
       name,
-      email,
+      email: email || "not-provided@haven.concept",
       phone: phone || null,
       message,
     },

@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     proxyClientMaxBodySize: "10mb",
   },
   images: {
+    unoptimized: true, // remote photos are already sized and compressed at source
     remotePatterns: [
       {
         protocol: "https",
@@ -19,6 +20,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "*.blob.vercel-storage.com",
       },
+      { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
 };
