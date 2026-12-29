@@ -23,7 +23,7 @@
   --color-navy: var(--color-navy);
   --color-stone: var(--color-stone);
   --color-copper: var(--color-copper);
-  --font-sans: var(--font-sora);
+  --font-sans: "Sora", ui-sans-system, system-ui, sans-serif;
 }
 
 body {
