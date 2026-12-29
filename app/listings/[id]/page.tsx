@@ -21,11 +21,11 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
   if (!property) notFound();
   const badge = listingBadge(property.listingType, property.status);
   let similar: SampleProperty[] = [];
-  try { similar = await prisma.property.findMany({ where: { status: "available", id: { not: id }, OR: [{ location: { contains: property.location.split(",")[0], mode: "insensitive" } }, { propertyType: property.propertyType }] }, include: { images: true }, take: 3 }); } catch {}
+  try { similar = await prisma.property.findMany({ where: { status: "available", id: { not: id }, OR: [{ location: { contains: property.location.split(",")[0], mode: "insensitive" } }, { propertyType: property.propertyType }] }, include: { images: true, agent: { select: { name: true, email: true } } }, take: 3 }); } catch {}
   if (!similar.length) similar = SAMPLE_PROPERTIES.filter(p => p.id !== id).slice(0,3);
   return (<>
     <Header solid />
-    <main className="bg-cream pb-20 pt-32"><div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <main className="bg-cream pb-20 pt-44"><div className="mx-auto max-w-7xl px-6 lg:px-10">
       <Link href="/listings" className="mb-6 inline-flex items-center gap-1.5 font-semibold text-navy"><HugeiconsIcon icon={ArrowLeft01Icon} size={16}/>Back to listings</Link>
       <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr]">
         <div>

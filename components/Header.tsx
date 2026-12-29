@@ -50,6 +50,10 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
             : "bg-transparent"
         }`}
       >
+        <div className="bg-navy px-6 py-2 text-center text-[13px] font-semibold text-stone">
+          <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-copper align-middle" />
+          Sample website by <a href="https://www.zeewebstudio.com" target="_blank" rel="noreferrer" className="text-white underline decoration-copper decoration-2 underline-offset-4">Zee Web Studio</a>
+        </div>
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
           <Link
             href="/"

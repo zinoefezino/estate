@@ -19,12 +19,12 @@ export default async function AgentInquiriesPage() {
       <div>
         <h1 className="text-3xl font-extrabold text-green">Inquiries</h1>
         <p className="mt-1 text-ink/60">
-          {inquiries.filter((i) => !i.read).length} unread of {inquiries.length} total
+          {inquiries.filter((i: { read: boolean }) => !i.read).length} unread of {inquiries.length} total
         </p>
       </div>
 
       <div className="space-y-4">
-        {inquiries.map((inq) => (
+        {inquiries.map((inq: (typeof inquiries)[number]) => (
           <article
             key={inq.id}
             className={`rounded-2xl bg-white p-6 ${

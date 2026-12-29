@@ -135,7 +135,7 @@ export async function updateProperty(
     };
   }
 
-  const toDelete = existing.images.filter((img) => !keepUrls.has(img.url));
+  const toDelete = existing.images.filter((img: { url: string }) => !keepUrls.has(img.url));
   for (const img of toDelete) {
     await deleteImage(img.url);
   }
