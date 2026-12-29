@@ -25,7 +25,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
   if (!similar.length) similar = SAMPLE_PROPERTIES.filter(p => p.id !== id).slice(0,3);
   return (<>
     <Header solid />
-    <main className="bg-cream pb-20 pt-32"><div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <main className="bg-cream pb-20 pt-44"><div className="mx-auto max-w-7xl px-6 lg:px-10">
       <Link href="/listings" className="mb-6 inline-flex items-center gap-1.5 font-semibold text-navy"><HugeiconsIcon icon={ArrowLeft01Icon} size={16}/>Back to listings</Link>
       <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr]">
         <div>

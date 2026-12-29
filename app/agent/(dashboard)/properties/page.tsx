@@ -33,7 +33,7 @@ export default async function AgentPropertiesPage() {
 
       <div className="overflow-hidden rounded-2xl bg-white">
         <div className="divide-y divide-ink/10">
-          {properties.map((property) => (
+          {properties.map((property: (typeof properties)[number]) => (
             <div
               key={property.id}
               className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between"

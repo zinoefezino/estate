@@ -73,7 +73,7 @@ export default async function AgentDashboardPage() {
             </Link>
           </div>
           <ul className="divide-y divide-ink/10">
-            {recentProperties.map((p) => (
+            {recentProperties.map((p: (typeof recentProperties)[number]) => (
               <li key={p.id} className="flex items-center justify-between py-2.5">
                 <div>
                   <Link
@@ -102,7 +102,7 @@ export default async function AgentDashboardPage() {
             </Link>
           </div>
           <ul className="divide-y divide-ink/10">
-            {recentInquiries.map((inq) => (
+            {recentInquiries.map((inq: (typeof recentInquiries)[number]) => (
               <li key={inq.id} className="py-2.5">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-medium text-ink">

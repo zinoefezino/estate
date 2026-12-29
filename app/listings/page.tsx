@@ -39,7 +39,7 @@ export default async function ListingsPage({ searchParams }: { searchParams: Sea
   const label = "mb-1 block text-sm font-semibold text-ink/60";
   return (<>
     <Header solid />
-    <main className="bg-cream pb-20 pt-32"><div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <main className="bg-cream pb-20 pt-44"><div className="mx-auto max-w-7xl px-6 lg:px-10">
       <h1 className="text-4xl font-extrabold text-navy sm:text-5xl">{title}</h1>
       <p className="mt-3 text-lg text-ink/65">{properties.length} {properties.length===1?"home":"homes"} found in Warri, Effurun and Asaba. Prices in naira.</p>
       <div className="mt-8 flex gap-2">
