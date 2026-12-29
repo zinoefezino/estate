@@ -21,7 +21,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
   if (!property) notFound();
   const badge = listingBadge(property.listingType, property.status);
   let similar: SampleProperty[] = [];
-  try { similar = await prisma.property.findMany({ where: { status: "available", id: { not: id }, OR: [{ location: { contains: property.location.split(",")[0], mode: "insensitive" } }, { propertyType: property.propertyType }] }, include: { images: true }, take: 3 }); } catch {}
+  try { similar = await prisma.property.findMany({ where: { status: "available", id: { not: id }, OR: [{ location: { contains: property.location.split(",")[0], mode: "insensitive" } }, { propertyType: property.propertyType }] }, include: { images: true, agent: { select: { name: true, email: true } } }, take: 3 }); } catch {}
   if (!similar.length) similar = SAMPLE_PROPERTIES.filter(p => p.id !== id).slice(0,3);
   return (<>
     <Header solid />
