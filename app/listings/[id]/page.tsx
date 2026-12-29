@@ -10,17 +10,17 @@ import PropertyCard from "@/components/PropertyCard";
 import PropertyGallery from "@/components/PropertyGallery";
 import { prisma } from "@/lib/prisma";
 import { formatPrice, formatSqft, listingBadge } from "@/lib/format";
-import { SAMPLE_PROPERTIES } from "@/lib/sample-listings";
+import { SAMPLE_PROPERTIES, type SampleProperty } from "@/lib/sample-listings";
 import { whatsappLink } from "@/lib/site";
 
 export default async function PropertyDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  let property: any = null;
+  let property: SampleProperty | null = null;
   try { property = await prisma.property.findUnique({ where: { id }, include: { images: { orderBy: { sortOrder: "asc" } }, agent: { select: { name: true, email: true } } } }); } catch {}
   if (!property) property = SAMPLE_PROPERTIES.find(p => p.id === id) || null;
   if (!property) notFound();
   const badge = listingBadge(property.listingType, property.status);
-  let similar: any[] = [];
+  let similar: SampleProperty[] = [];
   try { similar = await prisma.property.findMany({ where: { status: "available", id: { not: id }, OR: [{ location: { contains: property.location.split(",")[0], mode: "insensitive" } }, { propertyType: property.propertyType }] }, include: { images: true }, take: 3 }); } catch {}
   if (!similar.length) similar = SAMPLE_PROPERTIES.filter(p => p.id !== id).slice(0,3);
   return (<>
