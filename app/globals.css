@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --color-cream: #f4f1ea;
+  --color-cream: #ffffff;
   --color-ink: #0d1b30;
   --color-green: #0d1b30;
   --color-green-light: #1c3355;
   --color-sand: #b87347;
-  --color-sand-light: #e9e6df;
+  --color-sand-light: #ffffff;
   --color-white: #ffffff;
   --color-navy: #0d1b30;
-  --color-stone: #e9e6df;
+  --color-stone: #ffffff;
   --color-copper: #b87347;
 }
 

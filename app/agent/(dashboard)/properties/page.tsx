@@ -20,18 +20,18 @@ export default async function AgentPropertiesPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold text-green">Properties</h1>
+          <h1 className="text-3xl font-extrabold text-navy">Properties</h1>
           <p className="mt-1 text-ink/60">{properties.length} listings in your portfolio</p>
         </div>
         <Link
           href="/agent/properties/new"
-          className="rounded-full bg-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-light"
+          className="rounded-full bg-copper px-5 py-3 text-sm font-bold text-white hover:bg-navy"
         >
           Add property
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-2xl bg-white">
+      <div className="overflow-hidden rounded-3xl border border-navy/10 bg-white">
         <div className="divide-y divide-ink/10">
           {properties.map((property: (typeof properties)[number]) => (
             <div
@@ -50,7 +50,7 @@ export default async function AgentPropertiesPage() {
                 <div>
                   <Link
                     href={`/agent/properties/${property.id}/edit`}
-                    className="font-semibold text-ink hover:text-green"
+                    className="font-semibold text-ink hover:text-navy"
                   >
                     {property.title}
                   </Link>
@@ -69,13 +69,13 @@ export default async function AgentPropertiesPage() {
                 />
                 <Link
                   href={`/listings/${property.id}`}
-                  className="rounded-full border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-sand-light/50"
+                  className="rounded-full border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-stone/50"
                 >
                   View
                 </Link>
                 <Link
                   href={`/agent/properties/${property.id}/edit`}
-                  className="rounded-full bg-sand-light px-3 py-1.5 text-xs font-semibold text-green"
+                  className="rounded-full bg-stone px-3 py-1.5 text-xs font-semibold text-navy"
                 >
                   Edit
                 </Link>
@@ -86,7 +86,7 @@ export default async function AgentPropertiesPage() {
           {properties.length === 0 && (
             <div className="p-10 text-center text-ink/50">
               No properties yet.{" "}
-              <Link href="/agent/properties/new" className="font-medium text-green">
+              <Link href="/agent/properties/new" className="font-medium text-navy">
                 Create your first listing
               </Link>
             </div>

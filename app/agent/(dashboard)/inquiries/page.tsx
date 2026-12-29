@@ -17,7 +17,7 @@ export default async function AgentInquiriesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-extrabold text-green">Inquiries</h1>
+        <h1 className="text-3xl font-extrabold text-navy">Inquiries</h1>
         <p className="mt-1 text-ink/60">
           {inquiries.filter((i: { read: boolean }) => !i.read).length} unread of {inquiries.length} total
         </p>
@@ -27,8 +27,8 @@ export default async function AgentInquiriesPage() {
         {inquiries.map((inq: (typeof inquiries)[number]) => (
           <article
             key={inq.id}
-            className={`rounded-2xl bg-white p-6 ${
-              !inq.read ? "ring-1 ring-sand" : ""
+            className={`rounded-3xl border border-navy/10 bg-white p-6 ${
+              !inq.read ? "ring-1 ring-copper" : ""
             }`}
           >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -36,7 +36,7 @@ export default async function AgentInquiriesPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-lg font-semibold text-ink">{inq.name}</h2>
                   {!inq.read && (
-                    <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-green">
+                    <span className="rounded-full bg-copper px-2 py-0.5 text-xs font-semibold text-white">
                       Unread
                     </span>
                   )}
@@ -49,7 +49,7 @@ export default async function AgentInquiriesPage() {
                   Re:{" "}
                   <Link
                     href={`/listings/${inq.propertyId}`}
-                    className="font-medium text-green hover:underline"
+                    className="font-medium text-navy hover:underline"
                   >
                     {inq.property.title}
                   </Link>
@@ -72,7 +72,7 @@ export default async function AgentInquiriesPage() {
                   <form action={markInquiryRead.bind(null, inq.id)}>
                     <button
                       type="submit"
-                      className="rounded-full bg-green px-3 py-1.5 text-xs font-semibold text-white"
+                      className="rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white"
                     >
                       Mark read
                     </button>
@@ -87,8 +87,8 @@ export default async function AgentInquiriesPage() {
         ))}
 
         {inquiries.length === 0 && (
-          <div className="rounded-2xl bg-white p-10 text-center text-ink/50">
-            No inquiries yet. They will appear here when buyers submit the form on a listing.
+          <div className="rounded-3xl border border-navy/10 bg-white p-10 text-center text-ink/50">
+            <span className="block text-lg font-bold text-navy">No inquiries yet</span><span className="mt-2 block">Buyer messages from listing pages will appear here, newest first.</span>
           </div>
         )}
       </div>
