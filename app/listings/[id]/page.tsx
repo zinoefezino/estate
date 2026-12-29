@@ -41,7 +41,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
           </div>
           <h2 className="mt-8 text-2xl font-extrabold text-navy">About this home</h2>
           <p className="mt-3 whitespace-pre-wrap text-lg leading-relaxed text-navy/75">{property.description}</p>
-          <p className="mt-8 text-sm text-navy/50">Listed by {property.agent.name}. Concept listing, confirm details at inspection.</p>
+          <p className="mt-8 text-sm text-navy/50">Listed by {property.agent.name}. Confirm details at inspection.</p>
         </div>
         <aside className="h-fit rounded-3xl border border-navy/10 bg-white p-6 lg:sticky lg:top-28">
           <h2 className="text-2xl font-extrabold text-navy">Book an inspection</h2>

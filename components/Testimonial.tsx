@@ -11,9 +11,9 @@ const AREAS = [
   ["Asaba","Bungalows and duplexes with room to grow.",IMAGES.bungalow,"/listings?location=Asaba"],
 ] as const;
 const STORIES = [
-  ["We saw the duplex on Saturday, checked the documents, and moved in the next month. No stories, everything was clear from the first inspection.","Mrs Efe O.","Bought in GRA, Warri",IMAGES.duplex],
-  ["Renting from Effurun was easy. The price on the website was the price we paid, and inspection was booked on WhatsApp the same day.","Mr Tega A.","Rented in Effurun",IMAGES.flat],
-  ["As a first time buyer in Asaba, I needed someone patient. They explained the survey and deed before I paid anything.","Miss Adaeze N.","Bought in Asaba",IMAGES.bungalow],
+  ["We saw the duplex on Saturday, checked the documents, and moved in the next month. No stories, everything was clear from the first inspection.","Mrs Efe O.","Bought in GRA, Warri","https://images.pexels.com/photos/7579207/pexels-photo-7579207.jpeg?auto=compress&cs=tinysrgb&w=1200"],
+  ["Renting from Effurun was easy. The price on the website was the price we paid, and inspection was booked on WhatsApp the same day.","Mr Tega A.","Rented in Effurun","https://images.pexels.com/photos/4971239/pexels-photo-4971239.jpeg?auto=compress&cs=tinysrgb&w=1200"],
+  ["As a first time buyer in Asaba, I needed someone patient. They explained the survey and deed before I paid anything.","Miss Adaeze N.","Bought in Asaba","https://images.pexels.com/photos/7579205/pexels-photo-7579205.jpeg?auto=compress&cs=tinysrgb&w=1200"],
 ] as const;
 export function Testimonials() {
   const [index,setIndex] = useState(0);
@@ -24,7 +24,7 @@ export function Testimonials() {
     <div className="mt-12 grid overflow-hidden rounded-[2rem] bg-navy lg:grid-cols-2">
       <div className="relative h-72 sm:h-96 lg:h-auto lg:min-h-[30rem]">
         {STORIES.map((story,i)=>(
-          <Image key={story[1]} src={story[3]} alt={`${story[2]} home`} fill className={`object-cover transition-opacity duration-500 ${i===index?"opacity-100":"opacity-0"}`}/>
+          <Image key={story[1]} src={story[3]} alt={story[1]} fill className={`object-cover transition-opacity duration-500 ${i===index?"opacity-100":"opacity-0"}`}/>
         ))}
         <div className="absolute inset-0 bg-linear-to-t from-navy/60 to-transparent lg:bg-linear-to-r"/>
       </div>
@@ -47,6 +47,7 @@ export function Testimonials() {
         </div>
       </div>
     </div>
+    <p className="mt-6 text-xs text-navy/50">Sample testimonials shown to demonstrate this website design.</p>
   </div></section>;
 }
 export default function Areas() {
