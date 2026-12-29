@@ -21,7 +21,7 @@ export default function ChangePasswordForm() {
   return (
     <form ref={formRef} action={action} className="space-y-5" autoComplete="off">
       {state?.error && (
-        <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-xl bg-copper/10 px-4 py-3 text-sm text-navy">
           {state.error}
         </div>
       )}
@@ -32,7 +32,7 @@ export default function ChangePasswordForm() {
       )}
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink">
+        <label className="mb-1.5 block text-sm font-medium text-navy">
           Current password
         </label>
         <input
@@ -41,11 +41,11 @@ export default function ChangePasswordForm() {
           required
           autoComplete="current-password"
           placeholder="Enter current password"
-          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
+          className="w-full rounded-xl border border-navy/10 bg-white px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink">
+        <label className="mb-1.5 block text-sm font-medium text-navy">
           New password
         </label>
         <input
@@ -55,11 +55,11 @@ export default function ChangePasswordForm() {
           minLength={8}
           autoComplete="new-password"
           placeholder="At least 8 characters"
-          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
+          className="w-full rounded-xl border border-navy/10 bg-white px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink">
+        <label className="mb-1.5 block text-sm font-medium text-navy">
           Confirm new password
         </label>
         <input
@@ -69,7 +69,7 @@ export default function ChangePasswordForm() {
           minLength={8}
           autoComplete="new-password"
           placeholder="Re-enter new password"
-          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
+          className="w-full rounded-xl border border-navy/10 bg-white px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <button

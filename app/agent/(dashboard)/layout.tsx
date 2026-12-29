@@ -11,7 +11,7 @@ export default async function AgentDashboardLayout({
   if (!auth) redirect("/agent/login");
 
   return (
-    <div className="min-h-screen bg-stone/60">
+    <div className="min-h-screen bg-white">
       <AgentNav />
       <main className="mx-auto max-w-7xl px-6 py-6 lg:px-10 lg:py-8">{children}</main>
     </div>

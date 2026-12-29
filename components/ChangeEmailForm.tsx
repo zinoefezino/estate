@@ -14,13 +14,13 @@ export default function ChangeEmailForm() {
   return (
     <form action={action} className="space-y-5" autoComplete="off">
       {state?.error && (
-        <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-xl bg-copper/10 px-4 py-3 text-sm text-navy">
           {state.error}
         </div>
       )}
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink">
+        <label className="mb-1.5 block text-sm font-medium text-navy">
           New email
         </label>
         <input
@@ -29,11 +29,11 @@ export default function ChangeEmailForm() {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
+          className="w-full rounded-xl border border-navy/10 bg-white px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink">
+        <label className="mb-1.5 block text-sm font-medium text-navy">
           Current password
         </label>
         <input
@@ -42,7 +42,7 @@ export default function ChangeEmailForm() {
           required
           autoComplete="current-password"
           placeholder="Confirm with your password"
-          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
+          className="w-full rounded-xl border border-navy/10 bg-white px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <button
@@ -52,7 +52,7 @@ export default function ChangeEmailForm() {
       >
         {pending ? "Updating..." : "Update email"}
       </button>
-      <p className="text-xs text-ink/50">
+      <p className="text-xs text-navy/50">
         After changing your email you will be signed out and must log in again
         with the new address.
       </p>

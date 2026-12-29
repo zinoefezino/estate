@@ -46,6 +46,18 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
   function removeImage(url: string) {
     setKeptImages((prev) => prev.filter((img) => img.url !== url));
   }
+  function moveImage(index: number, dir: number) {
+    setKeptImages((prev) => {
+      const next = [...prev];
+      const target = index + dir;
+      if (target < 0 || target >= next.length) return prev;
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  }
+  function makePrimary(index: number) {
+    setKeptImages((prev) => [prev[index], ...prev.filter((_, i) => i !== index)]);
+  }
 
   return (
     <form action={formAction} className="space-y-6" encType="multipart/form-data">
@@ -54,7 +66,7 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
       ))}
 
       {state?.error && (
-        <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-xl bg-copper/10 px-4 py-3 text-sm text-navy">
           {state.error}
         </div>
       )}
@@ -72,13 +84,13 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink">Description</label>
+        <label className="mb-1.5 block text-sm font-medium text-navy">Description</label>
         <textarea
           name="description"
           required
           rows={5}
           defaultValue={property?.description}
-          className="w-full rounded-xl border border-navy/15 bg-stone/40 px-4 py-3 text-ink outline-none focus:border-copper"
+          className="w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-navy outline-none focus:border-copper"
         />
       </div>
 
@@ -154,30 +166,32 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
         />
       </div>
 
-      <label className="flex items-center gap-2 text-sm text-ink">
+      <label className="flex items-center gap-2 text-sm text-navy">
         <input
           type="checkbox"
           name="featured"
           defaultChecked={property?.featured}
-          className="h-4 w-4 rounded border-ink/20 text-navy"
+          className="h-4 w-4 rounded border-navy/20 text-navy"
         />
         Show in featured listings
       </label>
 
       {keptImages.length > 0 && (
         <div>
-          <p className="mb-2 text-sm font-medium text-ink">Current images</p>
+          <p className="mb-2 text-sm font-medium text-navy">Current images — first is primary, use arrows to reorder</p>
           <div className="flex flex-wrap gap-3">
-            {keptImages.map((img) => (
-              <div key={img.url} className="relative h-24 w-32 overflow-hidden rounded-xl">
-                <Image src={img.url} alt="" fill className="object-cover" />
-                <button
-                  type="button"
-                  onClick={() => removeImage(img.url)}
-                  className="absolute right-1 top-1 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-red-600"
-                >
-                  Remove
-                </button>
+            {keptImages.map((img, index) => (
+              <div key={img.url} className="w-32">
+                <div className="relative h-24 w-32 overflow-hidden rounded-xl">
+                  <Image src={img.url} alt="" fill className="object-cover" />
+                  {index === 0 && <span className="absolute left-1 top-1 rounded-full bg-copper px-2 py-0.5 text-xs font-bold text-white">Primary</span>}
+                  <button type="button" onClick={() => removeImage(img.url)} className="absolute right-1 top-1 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-copper">Remove</button>
+                </div>
+                <div className="mt-1.5 flex flex-wrap gap-1">
+                  <button type="button" aria-label="Move image earlier" onClick={() => moveImage(index,-1)} className="rounded-full border border-navy/20 bg-white px-2 py-1 text-xs font-semibold text-navy">←</button>
+                  <button type="button" aria-label="Move image later" onClick={() => moveImage(index,1)} className="rounded-full border border-navy/20 bg-white px-2 py-1 text-xs font-semibold text-navy">→</button>
+                  {index !== 0 && <button type="button" onClick={() => makePrimary(index)} className="rounded-full border border-navy bg-white px-2 py-1 text-xs font-semibold text-navy">Make primary</button>}
+                </div>
               </div>
             ))}
           </div>
@@ -185,7 +199,7 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
       )}
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink">
+        <label className="mb-1.5 block text-sm font-medium text-navy">
           {isEdit ? "Add more images" : "Images"}
         </label>
         <input
@@ -193,9 +207,9 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
           name="images"
           accept="image/*"
           multiple
-          className="block w-full text-sm text-ink file:mr-4 file:rounded-full file:border-0 file:bg-stone file:px-4 file:py-2 file:text-sm file:font-semibold file:text-navy"
+          className="block w-full text-sm text-navy file:mr-4 file:rounded-full file:border-0 file:bg-navy file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
         />
-        <p className="mt-1 text-xs text-ink/50">
+        <p className="mt-1 text-xs text-navy/50">
           First image becomes the primary photo. JPEG, PNG, or WebP. Keep each image under about 4 MB (total upload under 10 MB).
         </p>
       </div>
@@ -203,7 +217,7 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-copper px-6 py-4 text-sm font-bold text-white hover:bg-navy disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-full bg-navy px-6 py-4 text-sm font-bold text-white hover:bg-copper disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Saving..." : isEdit ? "Save changes" : "Create property"}
       </button>
@@ -232,7 +246,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-ink">{label}</label>
+      <label className="mb-1.5 block text-sm font-medium text-navy">{label}</label>
       <input
         type={type}
         name={name}
@@ -241,7 +255,7 @@ function Field({
         placeholder={placeholder}
         step={step}
         min={min}
-        className="w-full rounded-xl border border-navy/15 bg-stone/40 px-4 py-3 text-ink outline-none focus:border-copper"
+        className="w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-navy outline-none focus:border-copper"
       />
     </div>
   );
@@ -260,11 +274,11 @@ function Select({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-ink">{label}</label>
+      <label className="mb-1.5 block text-sm font-medium text-navy">{label}</label>
       <select
         name={name}
         defaultValue={defaultValue}
-        className="w-full rounded-xl border border-navy/15 bg-stone/40 px-4 py-3 text-ink outline-none focus:border-copper"
+        className="w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-navy outline-none focus:border-copper"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

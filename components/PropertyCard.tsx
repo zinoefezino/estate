@@ -8,7 +8,7 @@ export type PropertyCardData = { id: string; title: string; location: string; pr
 export default function PropertyCard({ property }: { property: PropertyCardData }) {
   const badge = listingBadge(property.listingType, property.status);
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white">
       <Link href={`/listings/${property.id}`} className="relative block h-64 overflow-hidden">
         <Image src={primaryImage(property.images)} alt={property.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
         <span className="absolute left-4 top-4 rounded-full bg-navy px-3 py-1 text-xs font-bold text-white">{badge}</span>
@@ -16,9 +16,9 @@ export default function PropertyCard({ property }: { property: PropertyCardData 
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <p className="text-2xl font-extrabold text-navy">{formatPrice(property.price, property.listingType)}</p>
-        <div><Link href={`/listings/${property.id}`} className="text-lg font-bold text-ink hover:text-copper">{property.title}</Link>
-        <p className="mt-1 flex items-center gap-1.5 text-sm text-ink/60"><HugeiconsIcon icon={Location01Icon} size={15}/>{property.location}</p></div>
-        <div className="flex flex-wrap gap-4 border-t border-ink/10 pt-4 text-sm text-ink/70">
+        <div><Link href={`/listings/${property.id}`} className="text-lg font-bold text-navy hover:text-copper">{property.title}</Link>
+        <p className="mt-1 flex items-center gap-1.5 text-sm text-navy/60"><HugeiconsIcon icon={Location01Icon} size={15}/>{property.location}</p></div>
+        <div className="flex flex-wrap gap-4 border-t border-navy/10 pt-4 text-sm text-navy/70">
           {property.beds>0 && <span className="flex items-center gap-1.5"><HugeiconsIcon icon={BedIcon} size={16}/>{property.beds} beds</span>}
           {property.baths>0 && <span className="flex items-center gap-1.5"><HugeiconsIcon icon={Bathtub01Icon} size={16}/>{property.baths} baths</span>}
           <span className="flex items-center gap-1.5"><HugeiconsIcon icon={RulerDimensionLineIcon} size={16}/>{formatSqft(property.sqft)} sqm</span>

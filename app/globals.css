@@ -1,34 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --color-cream: #ffffff;
-  --color-ink: #0d1b30;
-  --color-green: #0d1b30;
-  --color-green-light: #1c3355;
-  --color-sand: #b87347;
-  --color-sand-light: #ffffff;
   --color-white: #ffffff;
   --color-navy: #0d1b30;
-  --color-stone: #ffffff;
   --color-copper: #b87347;
 }
 
 @theme inline {
-  --color-cream: var(--color-cream);
-  --color-ink: var(--color-ink);
-  --color-green: var(--color-green);
-  --color-green-light: var(--color-green-light);
-  --color-sand: var(--color-sand);
-  --color-sand-light: var(--color-sand-light);
   --color-navy: var(--color-navy);
-  --color-stone: var(--color-stone);
   --color-copper: var(--color-copper);
   --font-sans: "Sora", ui-sans-system, system-ui, sans-serif;
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-navy);
 }
 
 .scrollbar-none {

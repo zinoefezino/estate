@@ -123,9 +123,8 @@ export async function updateProperty(
   const error = validateFields(fields);
   if (error) return { error };
 
-  const keepUrls = new Set(
-    formData.getAll("keepImages").map((v) => String(v)).filter(Boolean)
-  );
+  const keepOrder = formData.getAll("keepImages").map((v) => String(v)).filter(Boolean);
+  const keepUrls = new Set(keepOrder);
   let uploaded: string[] = [];
   try {
     uploaded = await uploadImagesFromFormData(formData);
@@ -173,14 +172,16 @@ export async function updateProperty(
     return { error: "A property must have at least one image." };
   }
 
-  await prisma.propertyImage.updateMany({
-    where: { propertyId },
-    data: { isPrimary: false },
+  const ordered = [...allImages].sort((a, b) => {
+    const ai = keepOrder.indexOf(a.url), bi = keepOrder.indexOf(b.url);
+    return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
   });
-  await prisma.propertyImage.update({
-    where: { id: allImages[0].id },
-    data: { isPrimary: true },
-  });
+  for (const [index, img] of ordered.entries()) {
+    await prisma.propertyImage.update({
+      where: { id: img.id },
+      data: { sortOrder: index, isPrimary: index === 0 },
+    });
+  }
 
   await prisma.property.update({
     where: { id: propertyId },
