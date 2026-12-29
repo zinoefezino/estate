@@ -2,6 +2,7 @@
 
 import AgentConsultation from "@/components/AgentConsultation";
 import ConversionCta from "@/components/ConversionCta";
+import Faq from "@/components/Faq";
 import FeaturedListings from "@/components/FeaturedListing";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -23,6 +24,7 @@ export default function Home() {
         <Areas />
         <Testimonials />
         <AgentConsultation />
+        <Faq />
         <ConversionCta />
       </main>
       <Footer />

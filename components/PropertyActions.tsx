@@ -22,7 +22,7 @@ export function StatusToggleButton({
     <form action={togglePropertyStatus.bind(null, propertyId)}>
       <button
         type="submit"
-        className="rounded-full border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-stone/50"
+        className="rounded-full border border-navy/10 px-3 py-1.5 text-xs font-semibold text-navy hover:bg-navy/5"
       >
         {label}
       </button>
@@ -42,7 +42,7 @@ export function DeletePropertyButton({ propertyId }: { propertyId: string }) {
     >
       <button
         type="submit"
-        className="rounded-full border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+        className="rounded-full border border-copper/40 px-3 py-1.5 text-xs font-semibold text-copper hover:bg-copper/10"
       >
         Delete
       </button>

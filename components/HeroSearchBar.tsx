@@ -18,13 +18,13 @@ export default function HeroSearchBar() {
     if (maxPrice.trim()) p.set("maxPrice", maxPrice.replace(/[^0-9]/g, ""));
     router.push(`/listings?${p.toString()}`);
   }
-  const input = "w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-base text-ink outline-none focus:border-copper";
+  const input = "w-full rounded-xl border border-navy/10 bg-white px-4 py-3 text-base text-navy outline-none focus:border-copper";
   return (
     <form onSubmit={onSubmit} className="absolute inset-x-0 bottom-0 z-20 translate-y-1/2 px-6 lg:px-10">
-      <div className="mx-auto max-w-5xl rounded-3xl border border-ink/10 bg-white p-4 sm:p-5">
-        <div className="mb-4 grid grid-cols-2 gap-2 rounded-full bg-stone p-1 sm:w-64">
+      <div className="mx-auto max-w-5xl rounded-3xl border border-navy/10 bg-white p-4 sm:p-5">
+        <div className="mb-4 grid grid-cols-2 gap-2 rounded-full bg-navy/5 p-1 sm:w-64">
           {[["sale","Buy"],["rent","Rent"]].map(([v,l]) => (
-            <button key={v} type="button" onClick={() => setListing(v)} className={`rounded-full py-2.5 text-sm font-bold ${listing===v ? "bg-navy text-white" : "text-ink/60"}`}>{l}</button>
+            <button key={v} type="button" onClick={() => setListing(v)} className={`rounded-full py-2.5 text-sm font-bold ${listing===v ? "bg-navy text-white" : "text-navy/60"}`}>{l}</button>
           ))}
         </div>
         <div className="grid gap-3 lg:grid-cols-[1.3fr_1fr_1fr_auto]">

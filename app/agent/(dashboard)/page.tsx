@@ -45,11 +45,11 @@ export default async function AgentDashboardPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold text-navy sm:text-3xl">Dashboard</h1>
-          <p className="mt-0.5 text-ink/60">Manage listings and buyer inquiries.</p>
+          <p className="mt-0.5 text-navy/60">Manage listings and buyer inquiries.</p>
         </div>
         <Link
           href="/agent/properties/new"
-          className="rounded-full bg-copper px-5 py-3 text-sm font-bold text-white hover:bg-navy"
+          className="rounded-full bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-copper"
         >
           Add property
         </Link>
@@ -59,7 +59,7 @@ export default async function AgentDashboardPage() {
         {stats.map((stat) => (
           <div key={stat.label} className={`rounded-3xl border p-4 lg:p-5 ${stat.label==="Unread"&&stat.value>0?"border-copper bg-navy text-white":"border-navy/10 bg-white"}`}>
             <div className={`text-3xl font-extrabold lg:text-4xl ${stat.label==="Unread"&&stat.value>0?"text-copper":"text-navy"}`}>{stat.value}</div>
-            <div className={`mt-1 text-sm ${stat.label==="Unread"&&stat.value>0?"text-white/70":"text-ink/60"}`}>{stat.label}{stat.label==="Unread"&&stat.value>0?" — reply first":""}</div>
+            <div className={`mt-1 text-sm ${stat.label==="Unread"&&stat.value>0?"text-white/70":"text-navy/60"}`}>{stat.label}{stat.label==="Unread"&&stat.value>0?" — reply first":""}</div>
           </div>
         ))}
       </div>
@@ -67,45 +67,45 @@ export default async function AgentDashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
         <section className="rounded-3xl border border-navy/10 bg-white p-5 sm:p-6">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-ink">Recent properties</h2>
+            <h2 className="text-lg font-bold text-navy">Recent properties</h2>
             <Link href="/agent/properties" className="text-sm font-medium text-navy">
               View all
             </Link>
           </div>
-          <ul className="divide-y divide-ink/10">
+          <ul className="divide-y divide-navy/10">
             {recentProperties.map((p: (typeof recentProperties)[number]) => (
               <li key={p.id} className="flex items-center justify-between py-2.5">
                 <div>
                   <Link
                     href={`/agent/properties/${p.id}/edit`}
-                    className="font-medium text-ink hover:text-navy"
+                    className="font-medium text-navy hover:text-navy"
                   >
                     {p.title}
                   </Link>
-                  <p className="text-sm text-ink/50">
+                  <p className="text-sm text-navy/50">
                     {formatPrice(p.price, p.listingType)} · {listingBadge(p.listingType, p.status)}
                   </p>
                 </div>
               </li>
             ))}
             {recentProperties.length === 0 && (
-              <li className="py-8 text-center text-sm text-ink/50">No properties yet.<Link href="/agent/properties/new" className="mt-3 block font-bold text-copper">Add your first property</Link></li>
+              <li className="py-8 text-center text-sm text-navy/50">No properties yet.<Link href="/agent/properties/new" className="mt-3 block font-bold text-copper">Add your first property</Link></li>
             )}
           </ul>
         </section>
 
         <section className="rounded-3xl border border-navy/10 bg-white p-5 sm:p-6">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-ink">Recent inquiries</h2>
+            <h2 className="text-lg font-bold text-navy">Recent inquiries</h2>
             <Link href="/agent/inquiries" className="text-sm font-medium text-navy">
               View all
             </Link>
           </div>
-          <ul className="divide-y divide-ink/10">
+          <ul className="divide-y divide-navy/10">
             {recentInquiries.map((inq: (typeof recentInquiries)[number]) => (
               <li key={inq.id} className="py-2.5">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-medium text-ink">
+                  <p className="font-medium text-navy">
                     {inq.name}
                     {!inq.read && (
                       <span className="ml-2 rounded-full bg-copper px-2 py-0.5 text-xs font-semibold text-white">
@@ -113,15 +113,15 @@ export default async function AgentDashboardPage() {
                       </span>
                     )}
                   </p>
-                  <span className="text-xs text-ink/40">
+                  <span className="text-xs text-navy/40">
                     {inq.createdAt.toLocaleDateString()}
                   </span>
                 </div>
-                <p className="text-sm text-ink/50">{inq.property.title}</p>
+                <p className="text-sm text-navy/50">{inq.property.title}</p>
               </li>
             ))}
             {recentInquiries.length === 0 && (
-              <li className="py-8 text-center text-sm text-ink/50">No inquiries yet. New buyer messages will appear here.</li>
+              <li className="py-8 text-center text-sm text-navy/50">No inquiries yet. New buyer messages will appear here.</li>
             )}
           </ul>
         </section>

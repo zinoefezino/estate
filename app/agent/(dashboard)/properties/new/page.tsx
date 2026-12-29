@@ -9,7 +9,7 @@ export default function NewPropertyPage() {
           ← Back to properties
         </Link>
         <h1 className="mt-3 text-3xl font-extrabold text-navy">Add property</h1>
-        <p className="mt-1 text-ink/60">Create a new listing with photos and details.</p>
+        <p className="mt-1 text-navy/60">Create a new listing with photos and details.</p>
       </div>
       <div className="rounded-3xl border border-navy/10 bg-white p-6 sm:p-8">
         <PropertyForm />

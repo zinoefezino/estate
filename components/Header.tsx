@@ -46,11 +46,11 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
           solid
-            ? "bg-cream/95 backdrop-blur-md border-b border-ink/10"
+            ? "bg-white/95 backdrop-blur-md border-b border-navy/10"
             : "bg-transparent"
         }`}
       >
-        <div className="bg-navy px-6 py-2 text-center text-[13px] font-semibold text-stone">
+        <div className="bg-navy px-6 py-2 text-center text-[13px] font-semibold text-white">
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-copper align-middle" />
           Sample website by <a href="https://www.zeewebstudio.com" target="_blank" rel="noreferrer" className="text-white underline decoration-copper decoration-2 underline-offset-4">Zee Web Studio</a>
         </div>
@@ -58,7 +58,7 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
           <Link
             href="/"
             className={`flex items-center gap-2 text-xl font-bold tracking-tight transition-colors ${
-              solid ? "text-green" : "text-white"
+              solid ? "text-navy" : "text-white"
             }`}
           >
             Haven Realty
@@ -69,8 +69,8 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
               <Link
                 key={link.label}
                 href={link.href}
-                className={`text-[15px] font-medium transition-colors hover:text-sand ${
-                  solid ? "text-ink" : "text-white"
+                className={`text-[15px] font-medium transition-colors hover:text-copper ${
+                  solid ? "text-navy" : "text-white"
                 }`}
               >
                 {link.label}
@@ -93,7 +93,7 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
             aria-label="Open menu"
             onClick={() => setMobileOpen(true)}
             className={`flex h-10 w-10 items-center justify-center rounded-full lg:hidden ${
-              solid ? "text-green" : "text-white"
+              solid ? "text-navy" : "text-white"
             }`}
           >
             <HugeiconsIcon icon={Menu01Icon} size={26} strokeWidth={2} />
@@ -102,20 +102,20 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
       </header>
 
       <div
-        className={`fixed inset-0 z-60 bg-cream transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-0 z-60 bg-white transition-transform duration-300 lg:hidden ${
           mobileOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between px-6 h-20 border-b border-black/5">
-          <span className="flex items-center gap-2 text-xl font-bold tracking-tight text-green">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sand text-green text-sm font-extrabold">
+          <span className="flex items-center gap-2 text-xl font-bold tracking-tight text-navy">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-copper text-navy text-sm font-extrabold">
               H
             </span>
             Haven Realty
           </span>
           <button
             onClick={() => setMobileOpen(false)}
-            className="text-green"
+            className="text-navy"
             aria-label="Close menu"
           >
             <HugeiconsIcon icon={Cancel01Icon} size={28} />
@@ -129,13 +129,13 @@ export default function Header({ solid: solidProp = false }: { solid?: boolean }
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between py-5 border-b border-black/5 text-lg font-medium text-ink"
+                className="flex items-center justify-between py-5 border-b border-black/5 text-lg font-medium text-navy"
               >
                 {link.label}
                 <HugeiconsIcon
                   icon={ArrowDown01Icon}
                   size={20}
-                  className="-rotate-90 text-ink/50"
+                  className="-rotate-90 text-navy/50"
                 />
               </Link>
             ))}

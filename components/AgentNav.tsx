@@ -35,7 +35,7 @@ export default function AgentNav() {
                     className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                       active
                         ? "bg-copper text-white"
-                        : "text-ink/70 hover:bg-stone/60 hover:text-ink"
+                        : "text-navy/70 hover:bg-navy/5 hover:text-navy"
                     }`}
                   >
                     {link.label}
@@ -48,7 +48,7 @@ export default function AgentNav() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/"
-              className="rounded-full px-3 py-2 text-xs font-medium text-ink/70 hover:bg-stone/60 sm:px-4 sm:text-sm"
+              className="rounded-full px-3 py-2 text-xs font-medium text-navy/70 hover:bg-navy/5 sm:px-4 sm:text-sm"
             >
               View site
             </Link>
@@ -75,7 +75,7 @@ export default function AgentNav() {
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                   active
                     ? "bg-copper text-white"
-                    : "text-ink/70 hover:bg-stone/60 hover:text-ink"
+                    : "text-navy/70 hover:bg-navy/5 hover:text-navy"
                 }`}
               >
                 {link.label}
