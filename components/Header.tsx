@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: "Buy", href: "/listings?listing=sale" },
   { label: "Rent", href: "/listings?listing=rent" },
   { label: "Listings", href: "/listings" },
+  { label: "Agents", href: "/#agents" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];

@@ -3,8 +3,7 @@ import Link from "next/link";
 import { IMAGES, whatsappLink } from "@/lib/site";
 export default function ConversionCta() {
   return <section className="bg-white px-6 pb-24 lg:px-10"><div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-navy">
-    <Image src={IMAGES.hero} alt="Premium home with pool" fill className="object-cover"/>
-    <div className="absolute inset-0 bg-navy/35" />
+    <Image src={IMAGES.hero} alt="Premium home with pool" fill className="object-cover brightness-[0.62]"/>
     <div className="relative px-5 py-10 sm:px-10 sm:py-14 lg:px-16">
       <div className="max-w-2xl rounded-3xl border border-white/35 bg-white/10 p-7 backdrop-blur-md sm:p-10">
         <h2 className="text-4xl font-extrabold text-white sm:text-5xl">Tell us your area and budget. We will show you homes.</h2>
