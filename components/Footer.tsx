@@ -11,7 +11,7 @@ export default function Footer() {
             <p className="mt-4 max-w-xs leading-relaxed text-white/70">Homes to buy and rent in Warri, Effurun and Asaba. See the price, book an inspection, ask for the documents.</p>
           </div>
           <div><h2 className="font-bold text-white">Explore</h2><ul className="mt-4 space-y-3 text-white/70">
-            <li><Link href="/listings?listing=sale">Buy a home</Link></li><li><Link href="/listings?listing=rent">Rent a home</Link></li><li><Link href="/listings">All listings</Link></li></ul></div>
+            <li><Link href="/listings?listing=sale">Buy a home</Link></li><li><Link href="/listings?listing=rent">Rent a home</Link></li><li><Link href="/listings">All listings</Link></li><li><Link href="/#agents">Meet the agents</Link></li></ul></div>
           <div><h2 className="font-bold text-white">Areas</h2><ul className="mt-4 space-y-3 text-white/70">
             <li><Link href="/listings?location=GRA">GRA, Warri</Link></li><li><Link href="/listings?location=Effurun">Effurun</Link></li><li><Link href="/listings?location=Asaba">Asaba</Link></li></ul></div>
           <div id="contact"><h2 className="font-bold text-white">Book an inspection</h2>
