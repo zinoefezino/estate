@@ -9,7 +9,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import MeetAgents from "@/components/MeetAgents";
 import Areas, { Testimonials } from "@/components/Testimonial";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import WhyChooseUs from "@/components/WhyChooseUs";
 
 export default function Home() {
@@ -30,7 +29,6 @@ export default function Home() {
         <ConversionCta />
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }
