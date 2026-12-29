@@ -15,7 +15,6 @@ export function Testimonials() {
   return <section id="testimonials" className="scroll-mt-28 bg-cream px-6 py-24 lg:px-10"><div className="mx-auto max-w-7xl">
     <div className="flex flex-wrap items-end justify-between gap-4">
       <h2 className="max-w-xl text-4xl font-extrabold text-navy sm:text-5xl">People found homes without the usual stories.</h2>
-      <span className="rounded-full bg-stone px-4 py-1.5 text-sm font-semibold text-navy">Sample stories</span>
     </div>
     <div className="mt-12 grid gap-6 lg:grid-cols-3">{STORIES.map(([quote,name,detail],i)=>(
       <figure key={name} className={`rounded-3xl p-8 ${i===1?"bg-navy text-white lg:-mt-6 lg:mb-[-1.5rem]":"bg-white text-ink"}`}>
@@ -23,7 +22,6 @@ export function Testimonials() {
         <blockquote className={`mt-5 text-lg leading-relaxed ${i===1?"text-white/90":"text-ink/75"}`}>“{quote}”</blockquote>
         <figcaption className="mt-7"><span className="block font-extrabold">{name}</span><span className={i===1?"text-white/65":"text-ink/55"}>{detail}</span></figcaption>
       </figure>))}</div>
-    <p className="mt-10 text-sm text-ink/50">Sample testimonials for this concept website. Your real client stories would go here.</p>
   </div></section>;
 }
 export default function Areas() {

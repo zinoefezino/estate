@@ -15,12 +15,12 @@ export default function AgentNav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-navy text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="flex h-14 items-center justify-between gap-3 sm:h-16 lg:gap-6">
           <div className="flex min-w-0 items-center gap-6">
-            <Link href="/agent" className="shrink-0 text-base font-bold text-green sm:text-lg">
-              Haven Agent
+            <Link href="/agent" className="shrink-0 text-base font-extrabold text-white sm:text-lg">
+              Haven <span className="text-copper">Agent</span>
             </Link>
 
             <nav className="hidden items-center gap-1 lg:flex">
@@ -34,8 +34,8 @@ export default function AgentNav() {
                     href={link.href}
                     className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-green text-white"
-                        : "text-ink/70 hover:bg-sand-light/60 hover:text-ink"
+                        ? "bg-copper text-white"
+                        : "text-ink/70 hover:bg-stone/60 hover:text-ink"
                     }`}
                   >
                     {link.label}
@@ -48,14 +48,14 @@ export default function AgentNav() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/"
-              className="rounded-full px-3 py-2 text-xs font-medium text-ink/70 hover:bg-sand-light/60 sm:px-4 sm:text-sm"
+              className="rounded-full px-3 py-2 text-xs font-medium text-ink/70 hover:bg-stone/60 sm:px-4 sm:text-sm"
             >
               View site
             </Link>
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="rounded-full bg-sand-light px-3 py-2 text-xs font-semibold text-green sm:px-4 sm:text-sm"
+                className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-copper sm:px-4 sm:text-sm"
               >
                 Log out
               </button>
@@ -74,8 +74,8 @@ export default function AgentNav() {
                 href={link.href}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-green text-white"
-                    : "text-ink/70 hover:bg-sand-light/60 hover:text-ink"
+                    ? "bg-copper text-white"
+                    : "text-ink/70 hover:bg-stone/60 hover:text-ink"
                 }`}
               >
                 {link.label}

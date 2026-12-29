@@ -26,7 +26,7 @@ export default function ChangePasswordForm() {
         </div>
       )}
       {state?.success && (
-        <div className="rounded-xl bg-green/10 px-4 py-3 text-sm text-green">
+        <div className="rounded-xl bg-navy/10 px-4 py-3 text-sm text-navy">
           Password updated successfully.
         </div>
       )}
@@ -41,7 +41,7 @@ export default function ChangePasswordForm() {
           required
           autoComplete="current-password"
           placeholder="Enter current password"
-          className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 outline-none focus:border-green"
+          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <div>
@@ -55,7 +55,7 @@ export default function ChangePasswordForm() {
           minLength={8}
           autoComplete="new-password"
           placeholder="At least 8 characters"
-          className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 outline-none focus:border-green"
+          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <div>
@@ -69,13 +69,13 @@ export default function ChangePasswordForm() {
           minLength={8}
           autoComplete="new-password"
           placeholder="Re-enter new password"
-          className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 outline-none focus:border-green"
+          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-green py-3.5 text-sm font-semibold text-white hover:bg-green-light disabled:opacity-60 sm:w-auto sm:px-8"
+        className="w-full rounded-full bg-navy py-3.5 text-sm font-semibold text-white hover:bg-navy/85 disabled:opacity-60 sm:w-auto sm:px-8"
       >
         {pending ? "Updating..." : "Update password"}
       </button>

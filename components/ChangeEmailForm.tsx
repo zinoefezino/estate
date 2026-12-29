@@ -29,7 +29,7 @@ export default function ChangeEmailForm() {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 outline-none focus:border-green"
+          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <div>
@@ -42,13 +42,13 @@ export default function ChangeEmailForm() {
           required
           autoComplete="current-password"
           placeholder="Confirm with your password"
-          className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 outline-none focus:border-green"
+          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-green py-3.5 text-sm font-semibold text-white hover:bg-green-light disabled:opacity-60 sm:w-auto sm:px-8"
+        className="w-full rounded-full bg-navy py-3.5 text-sm font-semibold text-white hover:bg-navy/85 disabled:opacity-60 sm:w-auto sm:px-8"
       >
         {pending ? "Updating..." : "Update email"}
       </button>

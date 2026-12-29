@@ -25,7 +25,7 @@ export default function LoginForm() {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 outline-none focus:border-green"
+          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <div>
@@ -36,18 +36,18 @@ export default function LoginForm() {
           required
           autoComplete="current-password"
           placeholder="Enter your password"
-          className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 outline-none focus:border-green"
+          className="w-full rounded-xl border border-ink/10 bg-stone/60 px-4 py-3 outline-none focus:border-copper"
         />
       </div>
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-green py-3.5 text-sm font-semibold text-white hover:bg-green-light disabled:opacity-60"
+        className="w-full rounded-full bg-navy py-3.5 text-sm font-semibold text-white hover:bg-navy/85 disabled:opacity-60"
       >
         {pending ? "Signing in..." : "Sign in"}
       </button>
       <p className="text-center text-sm text-ink/50">
-        <Link href="/" className="font-medium text-green hover:underline">
+        <Link href="/" className="font-medium text-navy hover:underline">
           Back to Haven Realty
         </Link>
       </p>

@@ -44,12 +44,12 @@ export default async function AgentDashboardPage() {
     <div className="space-y-6 lg:space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-green sm:text-3xl">Dashboard</h1>
+          <h1 className="text-2xl font-extrabold text-navy sm:text-3xl">Dashboard</h1>
           <p className="mt-0.5 text-ink/60">Manage listings and buyer inquiries.</p>
         </div>
         <Link
           href="/agent/properties/new"
-          className="rounded-full bg-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-light"
+          className="rounded-full bg-copper px-5 py-3 text-sm font-bold text-white hover:bg-navy"
         >
           Add property
         </Link>
@@ -57,18 +57,18 @@ export default async function AgentDashboardPage() {
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="rounded-2xl bg-white p-4 lg:p-5">
-            <div className="text-2xl font-extrabold text-green lg:text-3xl">{stat.value}</div>
-            <div className="mt-0.5 text-sm text-ink/60">{stat.label}</div>
+          <div key={stat.label} className={`rounded-3xl border p-4 lg:p-5 ${stat.label==="Unread"&&stat.value>0?"border-copper bg-navy text-white":"border-navy/10 bg-white"}`}>
+            <div className={`text-3xl font-extrabold lg:text-4xl ${stat.label==="Unread"&&stat.value>0?"text-copper":"text-navy"}`}>{stat.value}</div>
+            <div className={`mt-1 text-sm ${stat.label==="Unread"&&stat.value>0?"text-white/70":"text-ink/60"}`}>{stat.label}{stat.label==="Unread"&&stat.value>0?" — reply first":""}</div>
           </div>
         ))}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        <section className="rounded-2xl bg-white p-5 sm:p-6">
+        <section className="rounded-3xl border border-navy/10 bg-white p-5 sm:p-6">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-bold text-ink">Recent properties</h2>
-            <Link href="/agent/properties" className="text-sm font-medium text-green">
+            <Link href="/agent/properties" className="text-sm font-medium text-navy">
               View all
             </Link>
           </div>
@@ -78,7 +78,7 @@ export default async function AgentDashboardPage() {
                 <div>
                   <Link
                     href={`/agent/properties/${p.id}/edit`}
-                    className="font-medium text-ink hover:text-green"
+                    className="font-medium text-ink hover:text-navy"
                   >
                     {p.title}
                   </Link>
@@ -89,15 +89,15 @@ export default async function AgentDashboardPage() {
               </li>
             ))}
             {recentProperties.length === 0 && (
-              <li className="py-5 text-sm text-ink/50">No properties yet.</li>
+              <li className="py-8 text-center text-sm text-ink/50">No properties yet.<Link href="/agent/properties/new" className="mt-3 block font-bold text-copper">Add your first property</Link></li>
             )}
           </ul>
         </section>
 
-        <section className="rounded-2xl bg-white p-5 sm:p-6">
+        <section className="rounded-3xl border border-navy/10 bg-white p-5 sm:p-6">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-bold text-ink">Recent inquiries</h2>
-            <Link href="/agent/inquiries" className="text-sm font-medium text-green">
+            <Link href="/agent/inquiries" className="text-sm font-medium text-navy">
               View all
             </Link>
           </div>
@@ -108,7 +108,7 @@ export default async function AgentDashboardPage() {
                   <p className="font-medium text-ink">
                     {inq.name}
                     {!inq.read && (
-                      <span className="ml-2 rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-green">
+                      <span className="ml-2 rounded-full bg-copper px-2 py-0.5 text-xs font-semibold text-white">
                         New
                       </span>
                     )}
@@ -121,7 +121,7 @@ export default async function AgentDashboardPage() {
               </li>
             ))}
             {recentInquiries.length === 0 && (
-              <li className="py-5 text-sm text-ink/50">No inquiries yet.</li>
+              <li className="py-8 text-center text-sm text-ink/50">No inquiries yet. New buyer messages will appear here.</li>
             )}
           </ul>
         </section>

@@ -22,7 +22,7 @@ export function StatusToggleButton({
     <form action={togglePropertyStatus.bind(null, propertyId)}>
       <button
         type="submit"
-        className="rounded-full border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-sand-light/50"
+        className="rounded-full border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-stone/50"
       >
         {label}
       </button>

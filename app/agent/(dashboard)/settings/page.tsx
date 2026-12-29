@@ -10,7 +10,7 @@ export default async function AgentSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-green sm:text-3xl">Settings</h1>
+        <h1 className="text-2xl font-extrabold text-navy sm:text-3xl">Settings</h1>
         <p className="mt-0.5 text-ink/60">
           Manage your agent account preferences.
         </p>
@@ -21,7 +21,7 @@ export default async function AgentSettingsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        <section className="w-full rounded-2xl bg-white p-6 sm:p-8">
+        <section className="w-full rounded-3xl border border-navy/10 bg-white p-6 sm:p-8">
           <h2 className="text-lg font-bold text-ink">Change email</h2>
           <p className="mt-1 mb-6 text-sm text-ink/50">
             Update the email used to sign in. You will need to log in again with
@@ -30,7 +30,7 @@ export default async function AgentSettingsPage() {
           <ChangeEmailForm />
         </section>
 
-        <section className="w-full rounded-2xl bg-white p-6 sm:p-8">
+        <section className="w-full rounded-3xl border border-navy/10 bg-white p-6 sm:p-8">
           <h2 className="text-lg font-bold text-ink">Change password</h2>
           <p className="mt-1 mb-6 text-sm text-ink/50">
             This updates the Neon agent account password used to sign in to the

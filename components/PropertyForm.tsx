@@ -59,14 +59,15 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
         </div>
       )}
 
+      <h2 className="text-lg font-extrabold text-navy">Home details</h2>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Title" name="title" defaultValue={property?.title} required />
+        <Field label="Title" placeholder="5 Bedroom Duplex with BQ" name="title" defaultValue={property?.title} required />
         <Field
           label="Location"
           name="location"
           defaultValue={property?.location}
           required
-          placeholder="City, Neighborhood"
+          placeholder="GRA, Warri"
         />
       </div>
 
@@ -77,13 +78,14 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
           required
           rows={5}
           defaultValue={property?.description}
-          className="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-ink outline-none focus:border-green"
+          className="w-full rounded-xl border border-navy/15 bg-stone/40 px-4 py-3 text-ink outline-none focus:border-copper"
         />
       </div>
 
+      <h2 className="text-lg font-extrabold text-navy">Price and size</h2>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <Field
-          label="Price"
+          label="Price in naira" placeholder="180000000"
           name="price"
           type="number"
           step="1"
@@ -108,7 +110,7 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
           required
         />
         <Field
-          label="Sqft"
+          label="Size in sqm" placeholder="650"
           name="sqft"
           type="number"
           min="1"
@@ -157,7 +159,7 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
           type="checkbox"
           name="featured"
           defaultChecked={property?.featured}
-          className="h-4 w-4 rounded border-ink/20 text-green"
+          className="h-4 w-4 rounded border-ink/20 text-navy"
         />
         Show in featured listings
       </label>
@@ -191,7 +193,7 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
           name="images"
           accept="image/*"
           multiple
-          className="block w-full text-sm text-ink file:mr-4 file:rounded-full file:border-0 file:bg-sand-light file:px-4 file:py-2 file:text-sm file:font-semibold file:text-green"
+          className="block w-full text-sm text-ink file:mr-4 file:rounded-full file:border-0 file:bg-stone file:px-4 file:py-2 file:text-sm file:font-semibold file:text-navy"
         />
         <p className="mt-1 text-xs text-ink/50">
           First image becomes the primary photo. JPEG, PNG, or WebP. Keep each image under about 4 MB (total upload under 10 MB).
@@ -201,7 +203,7 @@ export default function PropertyForm({ property }: { property?: PropertyDefaults
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-green px-6 py-3 text-sm font-semibold text-white hover:bg-green-light disabled:opacity-60"
+        className="w-full rounded-full bg-copper px-6 py-4 text-sm font-bold text-white hover:bg-navy disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Saving..." : isEdit ? "Save changes" : "Create property"}
       </button>
@@ -239,7 +241,7 @@ function Field({
         placeholder={placeholder}
         step={step}
         min={min}
-        className="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-ink outline-none focus:border-green"
+        className="w-full rounded-xl border border-navy/15 bg-stone/40 px-4 py-3 text-ink outline-none focus:border-copper"
       />
     </div>
   );
@@ -262,7 +264,7 @@ function Select({
       <select
         name={name}
         defaultValue={defaultValue}
-        className="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-ink outline-none focus:border-green"
+        className="w-full rounded-xl border border-navy/15 bg-stone/40 px-4 py-3 text-ink outline-none focus:border-copper"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
