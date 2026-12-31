@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FOOTER_PHOTOS, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
+import CurrentYear from "./CurrentYear";
 export default function Footer() {
   return (
     <footer className="bg-navy pt-16 text-white">
@@ -20,7 +21,7 @@ export default function Footer() {
             <p className="mt-5 text-sm text-white/50"><Link href="/agent/login">Agent login</Link></p></div>
         </div>
         <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/50 sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} Haven Realty</span><span>Sample website by <a href="https://www.zeewebstudio.com" target="_blank" rel="noreferrer" className="text-copper">Zee Web Studio</a></span><span>Warri · Effurun · Asaba</span>
+          <span>© <CurrentYear /> Haven Realty</span><span>Sample website by <a href="https://www.zeewebstudio.com" target="_blank" rel="noreferrer" className="text-copper">Zee Web Studio</a></span><span>Warri · Effurun · Asaba</span>
         </div>
       </div>
       <div className="relative w-full overflow-hidden">
